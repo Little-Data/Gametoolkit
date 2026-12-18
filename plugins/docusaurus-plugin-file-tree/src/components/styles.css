@@ -25,6 +25,8 @@
   font-size: 0.8125rem;
   font-family: var(--ifm-font-family-monospace);
   color: var(--ifm-font-color-base);
+  /* Never wrap: long entries overflow and the container scrolls sideways. */
+  white-space: nowrap;
   overflow-x: auto;
   border-radius: var(--ifm-global-radius);
   line-height: 1.6;
@@ -138,14 +140,8 @@
 .file-tree .tree-entry {
   display: inline-flex;
   align-items: flex-start;
-  flex-wrap: wrap;
-  max-width: calc(100% - 1rem);
-}
-
-@media (min-width: 30em) {
-  .file-tree .tree-entry {
-    flex-wrap: nowrap;
-  }
+  flex-wrap: nowrap;
+  max-width: none;
 }
 
 .file-tree .tree-entry > :first-child {
@@ -160,8 +156,6 @@
 .file-tree .comment {
   color: var(--ifm-color-emphasis-600);
   padding-inline-start: 1.625rem;
-  max-width: 24rem;
-  min-width: 12rem;
 }
 
 .file-tree .highlight {
