@@ -1,0 +1,31 @@
+{
+  "name": "docusaurus-plugin-file-tree",
+  "version": "1.0.0",
+  "description": "A Docusaurus plugin that ports Starlight's <FileTree> component: render file/directory trees with icons, comments and collapsible directories directly in Markdown.",
+  "main": "src/index.js",
+  "keywords": [
+    "docusaurus",
+    "docusaurus-plugin",
+    "docusaurus-theme",
+    "file-tree",
+    "starlight",
+    "mdx"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "test": "node --test test/",
+    "generate-icons": "node scripts/generate-icons.mjs"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "react": "^18.3.1"
+  }
+}

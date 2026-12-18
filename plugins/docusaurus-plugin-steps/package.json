@@ -1,0 +1,24 @@
+{
+  "name": "docusaurus-plugin-steps",
+  "version": "1.0.0",
+  "description": "A Docusaurus plugin that ports Starlight's <Steps> component: numbered step lists in Markdown/MDX, with click-to-highlight step numbers.",
+  "main": "src/index.js",
+  "keywords": [
+    "docusaurus",
+    "docusaurus-plugin",
+    "docusaurus-theme",
+    "steps",
+    "starlight",
+    "mdx"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "src"
+  ],
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0"
+  }
+}

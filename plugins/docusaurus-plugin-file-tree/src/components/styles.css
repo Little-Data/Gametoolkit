@@ -1,0 +1,283 @@
+/*
+ * FileTree styles, ported from Starlight's FileTree component
+ * (MIT license, Astro Starlight contributors) and adapted from Starlight's
+ * `--sl-*` design tokens to Docusaurus/Infima `--ifm-*` variables so the
+ * tree follows the site theme (light/dark mode included).
+ */
+
+.file-tree {
+  --x-space: 1.5rem;
+  --y-space: 0.125rem;
+  --y-pad: 0;
+  /* Expand/collapse durations, shared by the JS height animation and the
+     triangle rotation (override to customize). */
+  --file-tree-toggle-open: 300ms;
+  --file-tree-toggle-close: 250ms;
+  /* Vertical spacing around the tree, so consecutive <FileTree> blocks
+     don't sit flush against each other (override to customize). */
+  --file-tree-margin-block: 1rem;
+
+  display: block;
+  margin-block: var(--file-tree-margin-block, 1rem);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  padding: 1rem;
+  background-color: var(--ifm-color-emphasis-100);
+  font-size: 0.8125rem;
+  font-family: var(--ifm-font-family-monospace);
+  color: var(--ifm-font-color-base);
+  overflow-x: auto;
+  border-radius: var(--ifm-global-radius);
+  line-height: 1.6;
+  position: relative;
+}
+
+/* Reset markdown/Infima list styles inside the tree. */
+.file-tree ul,
+.file-tree li {
+  list-style: none;
+}
+
+.file-tree .directory > details {
+  border: 0;
+  padding: 0;
+  padding-inline-start: var(--x-space);
+  background: transparent;
+}
+
+.file-tree .directory > details > summary {
+  margin-inline-start: calc(-1 * var(--x-space));
+  border: 0;
+  padding: var(--y-pad) 0.625rem;
+  font-weight: normal;
+  color: var(--ifm-font-color-base);
+  max-width: 100%;
+  list-style: none; /* hide the native disclosure marker */
+}
+
+/* Each engine has its own switch for hiding the native marker. */
+.file-tree .directory > details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.file-tree .directory > details > summary::marker {
+  content: '';
+}
+
+/*
+ * Custom disclosure triangle (▸ / ▾): the native ::marker content swap
+ * cannot be animated, so the marker is replaced with a self-drawn triangle
+ * that rotates in sync with the expand/collapse animation. While collapsing,
+ * the JS-managed `.closing` class flips it immediately (the `open` attribute
+ * is only removed after the height animation finishes).
+ */
+.file-tree .directory > details > summary::before {
+  content: '';
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin-inline-end: 0.5rem;
+  border-block: 4px solid transparent;
+  border-inline-start: 5px solid currentColor; /* ▸ collapsed */
+  vertical-align: middle;
+  transform: rotate(0deg);
+  transition: transform var(--file-tree-toggle-close, 250ms) ease;
+}
+
+.file-tree .directory > details[open]:not(.closing) > summary::before {
+  transform: rotate(90deg); /* ▾ expanded */
+  transition-duration: var(--file-tree-toggle-open, 300ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .file-tree .directory > details > summary::before {
+    transition: none;
+  }
+}
+
+.file-tree .directory > details > summary:hover,
+.file-tree .directory > details > summary:hover .tree-icon {
+  cursor: pointer;
+  color: var(--ifm-color-primary);
+  fill: currentColor;
+}
+
+.file-tree .directory > details > summary:hover ~ ul {
+  border-color: var(--ifm-color-emphasis-400);
+}
+
+.file-tree .directory > details > summary:hover .highlight .tree-icon {
+  color: var(--ifm-color-primary-contrast-foreground, #fff);
+  fill: currentColor;
+}
+
+.file-tree ul {
+  margin-inline-start: 0.5rem;
+  border-inline-start: 1px solid var(--ifm-color-emphasis-300);
+  padding: 0;
+  padding-inline-start: 0.125rem;
+}
+
+/* `:first-of-type` gives this reset a higher specificity than the nested
+   `.file-tree ul` rule above, so minifier reordering can't break it. */
+.file-tree > ul:first-of-type {
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.file-tree li {
+  margin: var(--y-space) 0;
+  padding: var(--y-pad) 0;
+}
+
+.file-tree .file {
+  margin-inline-start: calc(var(--x-space) - 0.125rem);
+  color: var(--ifm-font-color-base);
+}
+
+.file-tree .tree-entry {
+  display: inline-flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  max-width: calc(100% - 1rem);
+}
+
+@media (min-width: 30em) {
+  .file-tree .tree-entry {
+    flex-wrap: nowrap;
+  }
+}
+
+.file-tree .tree-entry > :first-child {
+  flex-shrink: 0;
+}
+
+.file-tree .empty {
+  color: var(--ifm-color-emphasis-600);
+  padding-inline-start: 0.375rem;
+}
+
+.file-tree .comment {
+  color: var(--ifm-color-emphasis-600);
+  padding-inline-start: 1.625rem;
+  max-width: 24rem;
+  min-width: 12rem;
+}
+
+.file-tree .highlight {
+  display: inline-block;
+  border-radius: 0.25rem;
+  padding-inline-end: 0.5rem;
+  color: var(--ifm-color-primary-contrast-foreground, #fff);
+  background-color: var(--ifm-color-primary);
+}
+
+.file-tree svg {
+  display: inline;
+  fill: var(--ifm-color-emphasis-600);
+  vertical-align: middle;
+  margin-inline: 0.25rem 0.375rem;
+  width: 0.875rem;
+  height: 0.875rem;
+  /* Prevent Firefox from cutting off edges of icons when pinch-zooming. */
+  overflow: visible;
+}
+
+.file-tree .highlight svg.tree-icon {
+  fill: currentColor;
+}
+
+/* Screen-reader-only directory label. */
+.file-tree .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/*
+ * Copy button — mirrors the Docusaurus CodeBlock copy button:
+ * top-right placement, hidden until hover, clipboard → check icon animation.
+ */
+.file-tree .copy-button {
+  position: absolute;
+  right: calc(var(--ifm-pre-padding, 0.5rem) / 2);
+  top: calc(var(--ifm-pre-padding, 0.5rem) / 2);
+  align-items: center;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: var(--ifm-global-radius);
+  display: flex;
+  line-height: 0;
+  margin: 0;
+  padding: 0.4rem;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+  background: var(--ifm-color-emphasis-100);
+  color: var(--ifm-font-color-base);
+  transition: opacity var(--ifm-transition-fast) ease-in-out;
+}
+
+.file-tree:hover .copy-button {
+  opacity: 0.4;
+}
+
+.file-tree .copy-button:hover,
+.file-tree .copy-button:focus-visible {
+  opacity: 1 !important;
+}
+
+.file-tree .copy-button.copied {
+  opacity: 1 !important;
+}
+
+.file-tree .copy-button-icons {
+  height: 1.125rem;
+  position: relative;
+  width: 1.125rem;
+}
+
+.file-tree .copy-button-icon,
+.file-tree .copy-button-success-icon {
+  fill: currentColor;
+  height: inherit;
+  left: 0;
+  /* Reset the generic `.file-tree svg` margins, which would otherwise
+     shift the absolutely positioned icons off-center. */
+  margin: 0;
+  opacity: inherit;
+  position: absolute;
+  top: 0;
+  transition: all var(--ifm-transition-fast) ease;
+  width: inherit;
+}
+
+/*
+ * Higher specificity than the base icon rule above: CSS minifiers (cssnano)
+ * may merge/relocate rules with identical bodies, so source order between
+ * equal-specificity rules is not reliable — `left/top: 50%` must win
+ * regardless of position.
+ */
+.file-tree .copy-button .copy-button-success-icon {
+  color: #00d600;
+  left: 50%;
+  opacity: 0;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.33);
+}
+
+.file-tree .copy-button.copied .copy-button-icon {
+  opacity: 0;
+  transform: scale(0.33);
+}
+
+.file-tree .copy-button.copied .copy-button-success-icon {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  transition-delay: 75ms;
+}
