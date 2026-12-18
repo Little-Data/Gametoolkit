@@ -77,5 +77,10 @@ export const authors = {
     title: "作者",
     image_url: "/img/Unknow_authors.jpg",
   },
+  小埃拉: {
+    name: "小埃拉（yusjoel）",
+    title: "作者",
+    image_url: "/img/Unknow_authors.jpg",
+  },
 };
     
