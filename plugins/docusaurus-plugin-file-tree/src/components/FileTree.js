@@ -209,7 +209,15 @@ export default function FileTree(props) {
   return React.createElement(
     'div',
     {className: 'file-tree', onClick: handleTreeClick},
-    ...root.children.map((child) => hastToReact(child)),
+    // Scrollable inner wrapper: `overflow-x` must NOT live on .file-tree
+    // itself, because an absolutely positioned child of a scroll container
+    // scrolls with its content — on narrow screens the copy button would
+    // slide out of view along with the tree.
+    React.createElement(
+      'div',
+      {className: 'file-tree-scroll'},
+      ...root.children.map((child) => hastToReact(child))
+    ),
     React.createElement(CopyButton, {text: plainText, key: 'copy-button'})
   );
 }

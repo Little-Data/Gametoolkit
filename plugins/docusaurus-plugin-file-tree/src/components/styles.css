@@ -27,10 +27,21 @@
   color: var(--ifm-font-color-base);
   /* Never wrap: long entries overflow and the container scrolls sideways. */
   white-space: nowrap;
-  overflow-x: auto;
   border-radius: var(--ifm-global-radius);
   line-height: 1.6;
+  /* Containing block for the absolutely positioned copy button. Kept
+     *non*-scrolling so the button stays pinned to the corner. */
   position: relative;
+}
+
+/*
+ * The actual horizontal scroller. Keeping the overflow here (instead of on
+ * `.file-tree`) is what stops the copy button from moving sideways: an
+ * absolutely positioned element inside a scroll container is positioned
+ * against its padding box and scrolls away with the content.
+ */
+.file-tree-scroll {
+  overflow-x: auto;
 }
 
 /* Reset markdown/Infima list styles inside the tree. */
@@ -120,8 +131,9 @@
 }
 
 /* `:first-of-type` gives this reset a higher specificity than the nested
-   `.file-tree ul` rule above, so minifier reordering can't break it. */
-.file-tree > ul:first-of-type {
+   `.file-tree ul` rule above, so minifier reordering can't break it. The
+   `>` now targets the scroll wrapper (the tree's root <ul> lives there). */
+.file-tree-scroll > ul:first-of-type {
   margin: 0;
   border: 0;
   padding: 0;
